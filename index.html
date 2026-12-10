@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مشروع plus - منصة البحث الأكاديمي</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-magnifying-glass"></i>
+                <h1>بحثك plus</h1>
+            </div>
+            <p class="tagline">منصة المشروع الأكاديمي الأول لطلاب البكالوريا المصرية</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- ✅ إشعار ضغط الطلبات (جديد) -->
+        <div id="pressure-alert" class="pressure-alert hidden">
+            <i class="fas fa-triangle-exclamation"></i>
+            <div>
+                <strong>تنويه هام:</strong>
+                يوجد ضغط كبير على المنصة حالياً (<span id="orders-count">0</span> طلب قيد المعالجة).
+                يرجى الانتظار حتى <strong>24 ساعة</strong> لإتمام البحث.
+            </div>
+        </div>
+
+        <!-- الخطوة 1: اختيار السنة -->
+        <section id="step-year" class="step active">
+            <h2 class="section-title">اختر السنة الدراسية</h2>
+            <div class="cards-grid">
+                <div class="card year-card" data-year="first">
+                    <i class="fas fa-user-graduate card-icon"></i>
+                    <h3>أولى بكالوريا</h3>
+                    <p>السنة التمهيدية — 7 مواد أساسية</p>
+                </div>
+                <div class="card year-card" data-year="second">
+                    <i class="fas fa-user-tie card-icon"></i>
+                    <h3>ثانية بكالوريا</h3>
+                    <p>سنة الشهادة — 4 مسارات تخصصية</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- الخطوة 2: اختيار المادة -->
+        <section id="step-subject" class="step">
+            <h2 class="section-title">اختر المادة</h2>
+            <div id="subject-content"></div>
+            <button class="btn btn-back" onclick="goBack('year')">
+                <i class="fas fa-arrow-right"></i> رجوع
+            </button>
+        </section>
+
+        <!-- الخطوة 3: الدفع -->
+        <section id="step-payment" class="step">
+            <h2 class="section-title">تفاصيل الطلب والدفع</h2>
+            <div class="order-summary">
+                <p>السنة: <span id="selected-year"></span></p>
+                <p>المادة: <span id="selected-subject"></span></p>
+                <p>السعر: <span class="price">50 جنيه</span></p>
+            </div>
+
+            <div class="payment-methods">
+                <h3><i class="fas fa-wallet"></i> طرق الدفع</h3>
+                <div class="method"><i class="fas fa-mobile-screen"></i> فودافون كاش: <strong>01066836899</strong></div>
+                <div class="method"><i class="fas fa-building-columns"></i> انستاباي: <strong>غير متوفرة الخدمة حاليا..</strong></div>
+            </div>
+
+            <div class="upload-section">
+                <label for="transfer-screenshot"><i class="fas fa-image"></i> ارفع سكرين التحويل</label>
+                <input type="file" id="transfer-screenshot" accept="image/*">
+                <label for="phone-number"><i class="fas fa-phone"></i> رقم الهاتف الذي حولت منه</label>
+                <input type="tel" id="phone-number" placeholder="01xxxxxxxxx" pattern="01[0-9]{9}">
+                
+            </div>
+
+            <button id="confirm-order" class="btn btn-primary">
+                <i class="fas fa-check-circle"></i> تأكيد الطلب وبدء البحث
+            </button>
+            <button class="btn btn-back" onclick="goBack('subject')">
+                <i class="fas fa-arrow-right"></i> رجوع
+            </button>
+        </section>
+
+        <!-- الخطوة 4: نتيجة البحث (الفورم الثابت) -->
+        <section id="step-result" class="step">
+            <div class="result-card">
+                <h2 class="section-title">تم استلام طلبك بنجاح</h2>
+                <div class="order-id">رقم الطلب: <span id="order-id-display"></span></div>
+
+                <div class="school-info">
+                    <h3><i class="fas fa-school"></i> بيانات المدرسة     فى الواتساب</h3>
+                    <p><strong>اسم المدرسة:      فى الواتساب</strong> <span id="school-name"></span></p>
+                    <p><strong>المحافظة:   فى الواتساب</strong> <span id="school-governorate"></span></p>
+                    <p><strong>العام الدراسي:2027</strong> <span id="school-year"></span></p>
+                </div>
+
+                <div class="students-info">
+                    <h3><i class="fas fa-users"></i> بيانات الطلاب       فى الواتساب</h3>
+                    <ul id="students-list"></ul>
+                </div>
+
+                <button id="send-whatsapp" class="btn btn-whatsapp">
+                    <i class="fab fa-whatsapp"></i> إرسال الطلب عبر واتساب
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 بحثك plus — جميع الحقوق محفوظة</p>
+        Powered BY || Ahmed.M.Qamereldeen
+    </footer>
+
+    <script src="script.js"></script>
+    
+</body>
+</html>
