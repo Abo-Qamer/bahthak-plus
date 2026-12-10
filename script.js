@@ -1,8 +1,8 @@
 /* ========== إعدادات إشعار الضغط ========== */
 const PRESSURE_CONFIG = {
     threshold: 6,
-    alwaysShow: false,
-    marketingCount: 1500
+    alwaysShow: true,
+    marketingCount: 50
 };
 
 /* ========== مفتاح ImgBB لرفع سكرين التحويل ========== */
