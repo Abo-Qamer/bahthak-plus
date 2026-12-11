@@ -2,7 +2,7 @@
 const PRESSURE_CONFIG = {
     threshold: 6,
     alwaysShow: true,
-    marketingCount: 10
+    marketingCount: 11
 };
 
 /* ========== مفتاح ImgBB لرفع سكرين التحويل ========== */
