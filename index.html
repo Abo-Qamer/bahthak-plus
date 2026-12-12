@@ -1,123 +1,198 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>مشروع plus - منصة البحث الأكاديمي</title>
-    <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بحثك plus | مشروعك الأكاديمي جاهز لطلاب البكالوريا المصرية في 24 ساعة</title>
+<meta name="description" content="بحثك plus — اطلب مشروعك الأكاديمي لمادة البرمجة والذكاء الاصطناعي وغيرها، جاهز ومنسق على Word في 24 ساعة. 50 جنيه للمشروع.">
+<meta name="theme-color" content="#0b1b3a">
+<link rel="canonical" href="https://abo-qamer.github.io/bahthak-plus/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="بحثك plus">
+<meta property="og:title" content="بحثك plus | مشروعك الأكاديمي جاهز في 24 ساعة">
+<meta property="og:description" content="اطلب مشروعك الأكاديمي، جاهز ومنسق على Word في 24 ساعة. 50 جنيه للمشروع.">
+<meta property="og:url" content="https://abo-qamer.github.io/bahthak-plus/">
+<meta property="og:image" content="https://abo-qamer.github.io/bahthak-plus/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230b1b3a'/%3E%3Ctext x='50' y='72' font-size='58' text-anchor='middle' fill='%23f2b01e' font-family='sans-serif'%3E%D8%A8%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <header class="header">
-        <div class="container">
-            <div class="logo">
-                <i class="fas fa-magnifying-glass"></i>
-                <h1>بحثك plus</h1>
-            </div>
-            <p class="tagline">منصة المشروع الأكاديمي الأول لطلاب البكالوريا المصرية</p>
-        </div>
-    </header>
 
-    <main class="container">
-        <!-- ✅ إشعار ضغط الطلبات (جديد) -->
-        <div id="pressure-alert" class="pressure-alert hidden">
-            <i class="fas fa-triangle-exclamation"></i>
-            <div>
-                <strong>تنويه هام:</strong>
-                يوجد ضغط كبير على المنصة حالياً (<span id="orders-count">0</span> طلب قيد المعالجة).
-                يرجى الانتظار حتى <strong>24 ساعة</strong> لإتمام البحث.
-            </div>
-        </div>
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top">
+      <span class="brand-mark"><i class="fas fa-magnifying-glass"></i></span>
+      <span class="brand-txt">بحثك <b>plus</b></span>
+    </a>
+    <a class="btn btn-gold btn-sm" href="#order">اطلب مشروعك</a>
+  </div>
+</header>
 
-        <!-- الخطوة 1: اختيار السنة -->
-        <section id="step-year" class="step active">
-            <h2 class="section-title">اختر السنة الدراسية</h2>
-            <div class="cards-grid">
-                <div class="card year-card" data-year="first">
-                    <i class="fas fa-user-graduate card-icon"></i>
-                    <h3>أولى بكالوريا</h3>
-                    <p>السنة التمهيدية — 7 مواد أساسية</p>
-                </div>
-                <div class="card year-card" data-year="second">
-                    <i class="fas fa-user-tie card-icon"></i>
-                    <h3>ثانية بكالوريا</h3>
-                    <p>سنة الشهادة — 4 مسارات تخصصية</p>
-                </div>
-            </div>
-        </section>
+<section class="hero" id="top">
+  <div class="wrap hero-in">
+    <span class="pill"><i class="fas fa-bolt"></i> جاهز في 24 ساعة</span>
+    <h1>مشروعك جاهز<br><span class="grad">ومنظّم ومسلّم باسمك</span></h1>
+    <p class="lead">المشروع الأكاديمي في البكالوريا المصرية، مكتوب ومنسّق على Word، وجاهز للطبع والتسليم باسمك.</p>
+    <div class="hero-cta">
+      <a class="btn btn-gold" href="#order"><i class="fas fa-arrow-down"></i> ابدأ طلبك</a>
+      <a class="btn btn-line" href="#how">إزاي بيشتغل؟</a>
+    </div>
+    <ul class="facts">
+      <li><b>50</b> جنيه للمشروع</li>
+      <li><b>24</b> ساعة للتسليم</li>
+      <li><b>100%</b> منسّق وجاهز</li>
+    </ul>
+  </div>
+</section>
 
-        <!-- الخطوة 2: اختيار المادة -->
-        <section id="step-subject" class="step">
-            <h2 class="section-title">اختر المادة</h2>
-            <div id="subject-content"></div>
-            <button class="btn btn-back" onclick="goBack('year')">
-                <i class="fas fa-arrow-right"></i> رجوع
-            </button>
-        </section>
+<main class="wrap" id="order">
 
-        <!-- الخطوة 3: الدفع -->
-        <section id="step-payment" class="step">
-            <h2 class="section-title">تفاصيل الطلب والدفع</h2>
-            <div class="order-summary">
-                <p>السنة: <span id="selected-year"></span></p>
-                <p>المادة: <span id="selected-subject"></span></p>
-                <p>السعر: <span class="price">50 جنيه</span></p>
-            </div>
+  <!-- شريط الخطوات -->
+  <nav class="stepper" id="stepper" aria-label="خطوات الطلب">
+    <div class="step-item is-active" data-step="1"><span class="n">1</span><span class="t">السنة</span></div>
+    <div class="step-line"></div>
+    <div class="step-item" data-step="2"><span class="n">2</span><span class="t">المادة</span></div>
+    <div class="step-line"></div>
+    <div class="step-item" data-step="3"><span class="n">3</span><span class="t">الدفع</span></div>
+    <div class="step-line"></div>
+    <div class="step-item" data-step="4"><span class="n">4</span><span class="t">التأكيد</span></div>
+  </nav>
 
-            <div class="payment-methods">
-                <h3><i class="fas fa-wallet"></i> طرق الدفع</h3>
-                <div class="method"><i class="fas fa-mobile-screen"></i> فودافون كاش: <strong>01066836899</strong></div>
-                <div class="method"><i class="fas fa-building-columns"></i> انستاباي: <strong>غير متوفرة الخدمة حاليا..</strong></div>
-            </div>
+  <!-- خطوة 1 -->
+  <section class="panel is-active" id="step-1">
+    <h2 class="panel-title">اختار السنة الدراسية</h2>
+    <p class="panel-sub">اختار عشان نعرضلك المواد والمسارات المناسبة</p>
+    <div class="choice-grid">
+      <button class="choice" data-year="first" type="button">
+        <span class="choice-ico"><i class="fas fa-user-graduate"></i></span>
+        <span class="choice-name">أولى بكالوريا</span>
+        <span class="choice-desc">السنة التمهيدية — 7 مواد أساسية</span>
+        <span class="choice-go"><i class="fas fa-chevron-left"></i></span>
+      </button>
+      <button class="choice" data-year="second" type="button">
+        <span class="choice-ico"><i class="fas fa-user-tie"></i></span>
+        <span class="choice-name">ثانية بكالوريا</span>
+        <span class="choice-desc">سنة الشهادة — 4 مسارات تخصصية</span>
+        <span class="choice-go"><i class="fas fa-chevron-left"></i></span>
+      </button>
+    </div>
+  </section>
 
-            <div class="upload-section">
-                <label for="transfer-screenshot"><i class="fas fa-image"></i> ارفع سكرين التحويل</label>
-                <input type="file" id="transfer-screenshot" accept="image/*">
-                <label for="phone-number"><i class="fas fa-phone"></i> رقم الهاتف الذي حولت منه</label>
-                <input type="tel" id="phone-number" placeholder="01xxxxxxxxx" pattern="01[0-9]{9}">
-                
-            </div>
+  <!-- خطوة 2 -->
+  <section class="panel" id="step-2">
+    <h2 class="panel-title">اختار المادة</h2>
+    <p class="panel-sub">دوس على المادة اللي محتاج مشروعها</p>
+    <div id="subjects"></div>
+    <button class="btn btn-ghost back" type="button" data-back="1"><i class="fas fa-arrow-right"></i> رجوع</button>
+  </section>
 
-            <button id="confirm-order" class="btn btn-primary">
-                <i class="fas fa-check-circle"></i> تأكيد الطلب وبدء البحث
-            </button>
-            <button class="btn btn-back" onclick="goBack('subject')">
-                <i class="fas fa-arrow-right"></i> رجوع
-            </button>
-        </section>
+  <!-- خطوة 3 -->
+  <section class="panel" id="step-3">
+    <h2 class="panel-title">تفاصيل الطلب والدفع</h2>
+    <p class="panel-sub">حوّل المبلغ، وبعدين ارفع صورة التحويل</p>
 
-        <!-- الخطوة 4: نتيجة البحث (الفورم الثابت) -->
-        <section id="step-result" class="step">
-            <div class="result-card">
-                <h2 class="section-title">تم استلام طلبك بنجاح</h2>
-                <div class="order-id">رقم الطلب: <span id="order-id-display"></span></div>
+    <div class="receipt">
+      <div class="receipt-row"><span>السنة</span><b id="sum-year">—</b></div>
+      <div class="receipt-row"><span>المادة</span><b id="sum-subject">—</b></div>
+      <div class="receipt-row total"><span>السعر</span><b>50 جنيه</b></div>
+    </div>
 
-                <div class="school-info">
-                    <h3><i class="fas fa-school"></i> بيانات المدرسة     فى الواتساب</h3>
-                    <p><strong>اسم المدرسة:      فى الواتساب</strong> <span id="school-name"></span></p>
-                    <p><strong>المحافظة:   فى الواتساب</strong> <span id="school-governorate"></span></p>
-                    <p><strong>العام الدراسي:2027</strong> <span id="school-year"></span></p>
-                </div>
+    <div class="pay-box">
+      <div class="pay-head"><i class="fas fa-wallet"></i> طرق الدفع</div>
+      <div class="pay-method">
+        <i class="fas fa-mobile-screen"></i>
+        <div><b>فودافون كاش</b><span class="num" dir="ltr">01066836899</span></div>
+      </div>
+      <div class="pay-method muted">
+        <i class="fas fa-building-columns"></i>
+        <div><b>انستاباي</b><span>غير متوفرة حالياً</span></div>
+      </div>
+    </div>
 
-                <div class="students-info">
-                    <h3><i class="fas fa-users"></i> بيانات الطلاب       فى الواتساب</h3>
-                    <ul id="students-list"></ul>
-                </div>
+    <label class="field">
+      <span class="field-label"><i class="fas fa-image"></i> صورة سكرين التحويل</span>
+      <input type="file" id="shot" accept="image/*">
+      <span class="file-hint" id="file-hint">دوس لاختيار الصورة</span>
+    </label>
 
-                <button id="send-whatsapp" class="btn btn-whatsapp">
-                    <i class="fab fa-whatsapp"></i> إرسال الطلب عبر واتساب
-                </button>
-            </div>
-        </section>
-    </main>
+    <label class="field">
+      <span class="field-label"><i class="fas fa-phone"></i> رقم الموبايل اللي حوّلت منه</span>
+      <input type="tel" id="phone" placeholder="01xxxxxxxxx" inputmode="numeric" dir="ltr">
+    </label>
 
-    <footer class="footer">
-        <p>© 2026 بحثك plus — جميع الحقوق محفوظة</p>
-        Powered BY || Ahmed.M.Qamereldeen
-    </footer>
+    <button class="btn btn-gold btn-block" id="confirm" type="button">
+      <i class="fas fa-check-circle"></i> تأكيد الطلب
+    </button>
+    <div class="bar" id="bar" hidden><span id="bar-fill"></span></div>
+    <p class="hint" id="load-hint" hidden>بنرفع صورة التحويل…</p>
+    <button class="btn btn-ghost back" type="button" data-back="2"><i class="fas fa-arrow-right"></i> رجوع</button>
+  </section>
 
-    <script src="script.js"></script>
-    
+  <!-- خطوة 4 -->
+  <section class="panel" id="step-4">
+    <div class="done">
+      <span class="done-ico"><i class="fas fa-check"></i></span>
+      <h2 class="panel-title">تم استلام طلبك</h2>
+      <p class="panel-sub">باقي خطوة واحدة: ابعت الطلب على واتساب عشان المشروع يبدأ</p>
+
+      <div class="receipt">
+        <div class="receipt-row"><span>رقم الطلب</span><b id="order-id">—</b></div>
+        <div class="receipt-row"><span>السنة</span><b id="out-year">—</b></div>
+        <div class="receipt-row"><span>المادة</span><b id="out-subject">—</b></div>
+        <div class="receipt-row"><span>الموبايل</span><b id="out-phone">—</b></div>
+        <div class="receipt-row"><span>سكرين التحويل</span><b id="out-shot">تم الرفع</b></div>
+        <div class="receipt-row total"><span>السعر</span><b>50 جنيه</b></div>
+      </div>
+
+      <a class="btn btn-wa btn-block" id="send-wa" href="#"><i class="fab fa-whatsapp"></i> إرسال الطلب على واتساب</a>
+      <p class="count" id="count" hidden>هيفتح واتساب خلال <b id="count-n">3</b> <span id="count-u">ثواني</span>… <button type="button" class="count-stop" id="count-stop">استنى</button></p>
+      <p class="hint" id="wa-hint">لو الواتساب مفتحش لوحده، دوس الزرار.</p>
+      <button class="btn btn-ghost btn-block" id="again" type="button"><i class="fas fa-plus"></i> طلب جديد</button>
+    </div>
+  </section>
+</main>
+
+<section class="band" id="how">
+  <div class="wrap">
+    <h2 class="band-title">إزاي بيشتغل</h2>
+    <div class="band-grid">
+      <div class="band-card"><span class="band-n">1</span><h3>اختار وادفع</h3><p>اختار السنة والمادة، حوّل 50 جنيه، وارفع صورة التحويل.</p></div>
+      <div class="band-card"><span class="band-n">2</span><h3>ابعت على واتساب</h3><p>الطلب بيوصلنا على طول مع صورة التحويل ورقمك.</p></div>
+      <div class="band-card"><span class="band-n">3</span><h3>استلم في 24 ساعة</h3><p>مشروع منسّق على Word، جاهز للطبع والتسليم.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap faq-wrap">
+  <h2 class="band-title">أسئلة بتتكرر</h2>
+  <div class="faq">
+    <button class="faq-q" type="button">المشروع بيوصل إمتى؟ <i class="fas fa-plus"></i></button>
+    <div class="faq-a"><p>خلال 24 ساعة من وصول الطلب على واتساب.</p></div>
+    <button class="faq-q" type="button">بيوصل بصيغة إيه؟ <i class="fas fa-plus"></i></button>
+    <div class="faq-a"><p>ملف Word منسّق، جاهز للطبع على A4.</p></div>
+    <button class="faq-q" type="button">أقدر أطلب تعديل؟ <i class="fas fa-plus"></i></button>
+    <div class="faq-a"><p>أي تعديل في المحتوى أو التنسيق، ابعتلنا على نفس رقم الواتساب.</p></div>
+    <button class="faq-q" type="button">إيه اللي محتاج أبعته؟ <i class="fas fa-plus"></i></button>
+    <div class="faq-a"><p>السنة، المادة، ولو المدرس حدد موضوع أو أسئلة للمشروع ابعتها معاك.</p></div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot-brand">بحثك <b>plus</b></p>
+    <p class="foot-note">© <span id="year"></span> — جميع الحقوق محفوظة</p>
+    <p class="foot-brand">Powered BY|| Ahmed Qamereldeen</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
 </body>
 </html>
