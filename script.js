@@ -2,7 +2,8 @@
 var CONFIG = {
   imgbbKey: 'b5e894aa997ed15c3c3f48cd5bed35d5',
   whatsappNumber: '201035936160',
-  price: '50 جنيه'
+  price: '50 جنيه',
+  pricePerSubject: 50
 };
 
 /* ============ البيانات ============ */
@@ -22,7 +23,7 @@ var DATA = {
   }
 };
 
-var state = { year: null, yearLabel: '', subject: null, order: null };
+var state = { year: null, yearLabel: '', subjects: [], order: null, students: 0 };
 
 var $ = function (id) { return document.getElementById(id); };
 
@@ -62,7 +63,7 @@ function makeChip(text) {
   b.type = 'button';
   b.className = 'chip';
   b.textContent = text;
-  b.addEventListener('click', function () { pickSubject(text); });
+  b.addEventListener('click', function () { toggleSubject(text, b); });
   return b;
 }
 
@@ -113,50 +114,196 @@ function renderSubjects() {
   }
 }
 
-function pickSubject(name) {
-  state.subject = name;
-  $('sum-year').textContent = state.yearLabel;
-  $('sum-subject').textContent = name;
-  goStep(3);
+function totalPrice() {
+  return CONFIG.pricePerSubject * state.subjects.length;
 }
+
+function priceText() {
+  var n = state.subjects.length;
+  var t = totalPrice();
+  return n > 1 ? (t + ' جنيه (' + CONFIG.pricePerSubject + ' × ' + n + ')') : (t + ' جنيه');
+}
+
+function toggleSubject(name, el) {
+  var i = state.subjects.indexOf(name);
+  if (i === -1) { state.subjects.push(name); } else { state.subjects.splice(i, 1); }
+  el.classList.toggle('is-on', i === -1);
+  updatePickBar();
+}
+
+function updatePickBar() {
+  var n = state.subjects.length;
+  var box = $('pick-count');
+  var btn = $('go-pay');
+  if (!n) {
+    box.textContent = 'مفيش مواد مختارة';
+  } else {
+    box.innerHTML = '<b>' + n + '</b> ' + (n === 1 ? 'مادة' : 'مواد') +
+      ' — <b>' + totalPrice() + ' جنيه</b>';
+  }
+  btn.disabled = n === 0;
+}
+
+function fillSummary() {
+  var txt = state.subjects.join('، ');
+  $('sum-year').textContent = state.yearLabel;
+  $('sum-subject').textContent = txt;
+  $('sum-price').textContent = priceText();
+}
+
+$('go-pay').addEventListener('click', function () {
+  if (!state.subjects.length) { return; }
+  fillSummary();
+  goStep(3);
+});
 
 /* ============ رجوع ============ */
 document.querySelectorAll('[data-back]').forEach(function (b) {
   b.addEventListener('click', function () { goStep(Number(b.dataset.back)); });
 });
 
+/* ============ عدد الطلاب ============ */
+var NAME_ORD = ['الأول', 'الثاني', 'الثالث', 'الرابع', 'الخامس'];
+
+function isQuadName(v) {
+  var t = (v || '').trim().replace(/\s+/g, ' ');
+  if (!t || /[0-9٠-٩]/.test(t)) return false;
+  return t.split(' ').length >= 4;
+}
+
+function renderNames(count) {
+  var box = $('names');
+  var old = {};
+  box.querySelectorAll('.st-name').forEach(function (inp) { old[inp.dataset.i] = inp.value; });
+  box.innerHTML = '';
+  for (var i = 0; i < count; i++) {
+    var lab = document.createElement('label');
+    lab.className = 'field';
+    lab.innerHTML =
+      '<span class="field-label"><i class="fas fa-user"></i> اسم الطالب ' + NAME_ORD[i] + '</span>' +
+      '<input type="text" class="st-name" data-i="' + i + '" placeholder="الاسم رباعي (4 أجزاء)" autocomplete="off">' +
+      '<span class="name-err">اكتب الاسم رباعي (4 أجزاء)</span>';
+    box.appendChild(lab);
+    var inp = lab.querySelector('.st-name');
+    if (old[i]) inp.value = old[i];
+    inp.addEventListener('input', function () { checkName(this, false); });
+    inp.addEventListener('blur', function () { checkName(this, false); });
+  }
+}
+
+function checkName(inp, force) {
+  var ok = isQuadName(inp.value);
+  var show = !ok && (force || inp.value.trim() !== '');
+  inp.closest('.field').classList.toggle('bad', show);
+  return ok;
+}
+
+function validateNames() {
+  var inputs = document.querySelectorAll('.st-name');
+  var firstBad = null;
+  var all = inputs.length > 0;
+  inputs.forEach(function (inp) {
+    var ok = checkName(inp, true);
+    if (!ok) { all = false; if (!firstBad) firstBad = inp; }
+  });
+  if (firstBad) {
+    firstBad.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    try { firstBad.focus({ preventScroll: true }); } catch (e) { firstBad.focus(); }
+  }
+  return all;
+}
+
+function studentNames() {
+  var out = [];
+  document.querySelectorAll('.st-name').forEach(function (inp) {
+    out.push(inp.value.trim().replace(/\s+/g, ' '));
+  });
+  return out;
+}
+
+document.querySelectorAll('.count-opt').forEach(function (b) {
+  b.addEventListener('click', function () {
+    state.students = Number(b.dataset.count);
+    document.querySelectorAll('.count-opt').forEach(function (o) { o.classList.toggle('is-on', o === b); });
+    $('count-err').classList.remove('show');
+    renderNames(state.students);
+  });
+});
+
 /* ============ رفع الصورة ============ */
+function setBad(id, bad) {
+  var el = $(id);
+  var field = el ? el.closest('.field') : null;
+  if (field) field.classList.toggle('bad', bad);
+}
+
+function shortName(n) {
+  if (!n || n.length <= 34) return n;
+  return n.slice(0, 33) + '…';
+}
+
+function showFileName(name) {
+  var box = $('file-hint');
+  box.textContent = '';
+  box.appendChild(document.createTextNode('تم اختيار: '));
+  var nm = document.createElement('span');
+  nm.dir = 'ltr';
+  nm.textContent = shortName(name);
+  box.appendChild(nm);
+}
+
 $('shot').addEventListener('change', function () {
   var f = this.files[0];
-  $('file-hint').textContent = f ? 'تم اختيار: ' + f.name : 'دوس لاختيار الصورة';
+  if (!f) {
+    $('file-hint').textContent = 'لسه مختارتش صورة';
+    $('file-btn').innerHTML = '<i class="fas fa-image"></i> اختار صورة التحويل';
+    return;
+  }
+  setBad('shot', false);
+  showFileName(f.name);
+  $('file-btn').innerHTML = '<i class="fas fa-arrows-rotate"></i> تغيير الصورة';
+});
+
+/* ============ رقم الموبايل ============ */
+function toLatinDigits(v) {
+  return (v || '')
+    .replace(/[٠-٩]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); })
+    .replace(/[۰-۹]/g, function (d) { return String(d.charCodeAt(0) - 0x06F0); });
+}
+
+$('phone').addEventListener('input', function () {
+  var v = toLatinDigits(this.value).replace(/[^0-9]/g, '');
+  if (v !== this.value) this.value = v;
+  if (/^01[0-9]{9}$/.test(v)) setBad('phone', false);
 });
 
 /* ============ تأكيد الطلب ============ */
-var countTimer = null;
-var pendingWin = null;
-
 $('confirm').addEventListener('click', async function () {
   var btn = this;
-  var phone = $('phone').value.trim();
+  var phone = toLatinDigits($('phone').value).replace(/[^0-9]/g, '');
   var file = $('shot').files[0];
 
-  if (!/^01[0-9]{9}$/.test(phone)) {
-    alert('اكتب رقم موبايل صحيح، 11 رقم ويبدأ بـ 01.');
-    $('phone').focus();
-    return;
-  }
-  if (!file) {
-    alert('ارفع صورة سكرين التحويل الأول.');
+  if (!state.students) {
+    $('count-err').classList.add('show');
+    $('count-opts').scrollIntoView({ behavior: 'smooth', block: 'center' });
     return;
   }
 
-  var waWin = null;
-  try { waWin = window.open('', '_blank'); } catch (e) { waWin = null; }
-  pendingWin = waWin;
-  if (waWin && waWin.document) {
-    waWin.document.open();
-    waWin.document.write(loadingPage());
-    waWin.document.close();
+  var phoneOk = /^01[0-9]{9}$/.test(phone);
+  var fileOk = !!file;
+  setBad('phone', !phoneOk);
+  setBad('shot', !fileOk);
+
+  if (!validateNames()) return;
+
+  if (!phoneOk) {
+    $('phone').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    try { $('phone').focus({ preventScroll: true }); } catch (e) { $('phone').focus(); }
+    return;
+  }
+  if (!fileOk) {
+    $('file-btn').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
   }
 
   btn.disabled = true;
@@ -185,7 +332,10 @@ $('confirm').addEventListener('click', async function () {
     id: 'ORD-' + Math.floor(100000 + Math.random() * 900000),
     phone: phone,
     year: state.yearLabel,
-    subject: state.subject,
+    subject: state.subjects.join('، '),
+    subjects: state.subjects.slice(),
+    total: totalPrice(),
+    students: studentNames(),
     shotUrl: shotUrl,
     failed: failed,
     date: new Date().toISOString()
@@ -199,34 +349,29 @@ $('confirm').addEventListener('click', async function () {
   $('load-hint').hidden = true;
 
   goStep(4);
-  startCountdown(waWin);
+  startCountdown();
 });
 
 /* ============ العد التنازلي قبل فتح واتساب ============ */
-function startCountdown(waWin) {
+var countTimer = null;
+
+function startCountdown() {
   var box = $('count');
   var num = $('count-n');
   var unit = $('count-u');
   var left = 3;
+
+  clearInterval(countTimer);
   box.hidden = false;
   num.textContent = left;
   unit.textContent = 'ثواني';
-  $('wa-hint').textContent = 'لو حبيت تبعته بنفسك، دوس الزرار تحت.';
 
-  clearInterval(countTimer);
   countTimer = setInterval(function () {
     left -= 1;
     if (left <= 0) {
       clearInterval(countTimer);
       box.hidden = true;
-      if (!state.order) return;
-      var url = waUrl(state.order);
-      if (waWin && !waWin.closed) {
-        waWin.location.href = url;
-        $('wa-hint').textContent = 'واتساب فتح في تاب تاني. الصفحة دي زي ما هي لو احتجت ترجع.';
-      } else {
-        window.location.href = url;
-      }
+      openWhatsApp();
       return;
     }
     num.textContent = left;
@@ -234,51 +379,67 @@ function startCountdown(waWin) {
   }, 1000);
 }
 
-$('count-stop').addEventListener('click', function () {
+function stopCountdown() {
   clearInterval(countTimer);
   $('count').hidden = true;
-  if (pendingWin && !pendingWin.closed) { try { pendingWin.close(); } catch (e) {} }
-  pendingWin = null;
+}
+
+function openWhatsApp() {
+  if (!state.order) return;
+  var url = waUrl(state.order);
+  var win = null;
+  try { win = window.open(url, '_blank'); } catch (e) { win = null; }
+  if (win && !win.closed) {
+    $('wa-hint').textContent = 'واتساب فتح في تاب جديد. دوس إرسال جوه واتساب عشان الطلب يوصلنا.';
+    return;
+  }
+  window.location.href = url;
+}
+
+$('count-stop').addEventListener('click', function () {
+  stopCountdown();
   $('wa-hint').textContent = 'الطلب محفوظ. دوس الزرار عشان يتبعت. مش بيوصلنا غير لما تبعته.';
 });
-
-/* ============ شاشة التحميل في التاب الجديد ============ */
-function loadingPage() {
-  return '<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">' +
-    '<meta name="viewport" content="width=device-width,initial-scale=1">' +
-    '<title>بنجهّز طلبك…</title>' +
-    '<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">' +
-    '<style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;' +
-    'background:linear-gradient(165deg,#0b1b3a,#142a56);color:#fff;font-family:Cairo,sans-serif;text-align:center;padding:24px}' +
-    '.b{max-width:320px}.m{width:64px;height:64px;border-radius:20px;margin:0 auto 18px;display:flex;align-items:center;' +
-    'justify-content:center;background:linear-gradient(140deg,#ffd166,#f2b01e);color:#3a2600;font-size:28px;font-weight:900}' +
-    'h1{font-size:20px;margin:0 0 8px}p{color:#b9c6dd;font-size:14px;line-height:1.8;margin:0}' +
-    '.s{width:44px;height:44px;margin:22px auto 0;border:4px solid rgba(255,255,255,.16);' +
-    'border-top-color:#f2b01e;border-radius:50%;animation:sp 1s linear infinite}' +
-    '@keyframes sp{to{transform:rotate(360deg)}}</style></head><body><div class="b">' +
-    '<div class="m">ب</div><h1>بنجهّز طلبك…</h1>' +
-    '<p>بترفع صورة التحويل. ثواني وهيتفتح واتساب بالطلب جاهز.</p><div class="s"></div>' +
-    '</div></body></html>';
-}
 
 /* ============ ملء صفحة التأكيد ============ */
 function fillDone(o) {
   $('order-id').textContent = o.id;
   $('out-year').textContent = o.year;
   $('out-subject').textContent = o.subject;
+  $('out-price').textContent = (o.subjects && o.subjects.length > 1)
+    ? (o.total + ' جنيه (' + CONFIG.pricePerSubject + ' × ' + o.subjects.length + ')')
+    : (o.total + ' جنيه');
+  $('out-count').textContent = o.students.length + ' طلاب';
+  var box = $('out-names');
+  box.innerHTML = '';
+  o.students.forEach(function (n, i) {
+    var row = document.createElement('span');
+    row.className = 'out-name';
+    var num = document.createElement('b');
+    num.className = 'out-name-n';
+    num.textContent = i + 1;
+    var txt = document.createElement('span');
+    txt.textContent = n;
+    row.appendChild(num);
+    row.appendChild(txt);
+    box.appendChild(row);
+  });
   $('out-phone').textContent = o.phone;
   $('out-shot').textContent = o.failed ? 'مش اترفع، ابعته في الواتساب' : 'تم الرفع';
+  $('send-wa').href = waUrl(o);
 }
 
 /* ============ رسالة الواتساب ============ */
 function waUrl(o) {
   var shot = o.shotUrl ? ('🖼️ *سكرين التحويل:*\n' + o.shotUrl) : '🖼️ *سكرين التحويل:* (هبعته في الشات)';
+  var names = o.students.map(function (n, i) { return (i + 1) + '. ' + n; }).join('\n');
   var msg =
 '🔔 *طلب مشروع جديد*\n\n' +
 '📋 *رقم الطلب:* ' + o.id + '\n' +
 '🎓 *السنة:* ' + o.year + '\n' +
-'📚 *المادة:* ' + o.subject + '\n' +
-'💰 *السعر:* ' + CONFIG.price + '\n' +
+'📚 *المواد:*\n' + o.subjects.map(function (x, i) { return (i + 1) + '. ' + x; }).join('\n') + '\n' +
+'👥 *الطلاب:*\n' + names + '\n\n' +
+'💰 *السعر:* ' + o.total + ' جنيه (' + CONFIG.pricePerSubject + ' × ' + o.subjects.length + ')\n' +
 '📱 *هاتف التحويل:* ' + o.phone + '\n\n' +
 shot + '\n\n' +
 '✅ يرجى متابعة المشروع.';
@@ -287,24 +448,26 @@ shot + '\n\n' +
 
 $('send-wa').addEventListener('click', function (e) {
   if (!state.order) { e.preventDefault(); return; }
+  stopCountdown();
   this.href = waUrl(state.order);
   this.target = '_blank';
-  clearInterval(countTimer);
-  $('count').hidden = true;
-  if (pendingWin && !pendingWin.closed) { try { pendingWin.close(); } catch (e) {} }
-  pendingWin = null;
 });
 
 /* ============ طلب جديد ============ */
 $('again').addEventListener('click', function () {
-  clearInterval(countTimer);
-  $('count').hidden = true;
-  if (pendingWin && !pendingWin.closed) { try { pendingWin.close(); } catch (e) {} }
-  pendingWin = null;
-  state = { year: null, yearLabel: '', subject: null, order: null };
+  stopCountdown();
+  state = { year: null, yearLabel: '', subjects: [], order: null, students: 0 };
   $('phone').value = '';
   $('shot').value = '';
-  $('file-hint').textContent = 'دوس لاختيار الصورة';
+  $('file-hint').textContent = 'لسه مختارتش صورة';
+  $('file-btn').innerHTML = '<i class="fas fa-image"></i> اختار صورة التحويل';
+  setBad('phone', false);
+  setBad('shot', false);
+  $('count-err').classList.remove('show');
+  document.querySelectorAll('.count-opt').forEach(function (o) { o.classList.remove('is-on'); });
+  document.querySelectorAll('.chip.is-on').forEach(function (c) { c.classList.remove('is-on'); });
+  updatePickBar();
+  renderNames(0);
   goStep(1);
 });
 
